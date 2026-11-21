@@ -1,6 +1,29 @@
 ---
 import { Image } from 'astro:assets';
 import profilePicture from '../images/mdj.png';
+import Bricks from '../images/logo-icons/bricks-svgrepo-com.svg';
+import LegoTwo from '../images/logo-icons/lego-2-svgrepo-com.svg';
+import LegoBlock from '../images/logo-icons/lego-block-svgrepo-com.svg';
+import LegoKid from '../images/logo-icons/lego-kid-and-baby-svgrepo-com.svg';
+import LegoPiece from '../images/logo-icons/lego-piece-svgrepo-com.svg';
+import LegoFace from '../images/logo-icons/lego-svgrepo-com.svg';
+
+/**
+ * Decorative icons that drift around the hero.
+ * - pos:   Tailwind positioning/sizing/visibility classes
+ * - rot:   resting rotation (deg) the drift animation wobbles around
+ * - dur:   drift cycle length (s); varied so icons never sync up
+ * - delay: entrance stagger (ms)
+ * - depth: pointer-parallax strength (negative = moves opposite)
+ */
+const floatingIcons = [
+  { Icon: Bricks, pos: 'left-[2%] top-[6%] h-8 w-8 md:h-10 md:w-10', rot: -12, dur: 9, delay: 500, depth: 14 },
+  { Icon: LegoPiece, pos: 'right-[3%] top-[2%] h-10 w-10 md:h-14 md:w-14', rot: 10, dur: 11, delay: 650, depth: -18 },
+  { Icon: LegoBlock, pos: 'left-[44%] top-[10%] hidden h-8 w-8 md:block', rot: 18, dur: 8, delay: 800, depth: 10 },
+  { Icon: LegoTwo, pos: 'bottom-[6%] left-[4%] hidden h-12 w-12 sm:block', rot: 8, dur: 12, delay: 950, depth: -12 },
+  { Icon: LegoKid, pos: 'bottom-[4%] left-[42%] hidden h-11 w-11 md:block', rot: -6, dur: 10, delay: 1100, depth: 16 },
+  { Icon: LegoFace, pos: 'bottom-[12%] right-[2%] h-8 w-8 md:h-9 md:w-9', rot: -14, dur: 7.5, delay: 1250, depth: -10 },
+];
 
 const socials = [
   {
@@ -21,7 +44,26 @@ const socials = [
 ];
 ---
 
-<section class="container-page py-16 md:py-24 lg:py-28">
+<section
+  class="hero container-page relative isolate py-16 md:py-24 lg:py-28"
+  data-hero
+>
+  <!-- Floating decorative icons -->
+  <div class="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
+    {
+      floatingIcons.map(({ Icon, pos, rot, dur, delay, depth }) => (
+        <span
+          class:list={['hero-icon absolute text-accent', pos]}
+          style={`--rot:${rot}deg;--dur:${dur}s;--delay:${delay}ms;--depth:${depth};`}
+        >
+          <span class="hero-icon-drift block h-full w-full">
+            <Icon class="h-full w-full" />
+          </span>
+        </span>
+      ))
+    }
+  </div>
+
   <div
     class="grid grid-cols-1 items-center gap-12 md:grid-cols-2 md:gap-10 lg:gap-16"
   >
@@ -162,3 +204,97 @@ const socials = [
     </div>
   </div>
 </section>
+
+<style>
+  /* Recolor the third-party SVGs (hardcoded black/purple fills) to the accent */
+  .hero-icon :global(path) {
+    fill: currentColor;
+  }
+
+  .hero-icon {
+    opacity: 0;
+    scale: 0.4;
+    /* Pointer parallax: --px/--py are set on the section by the script below */
+    translate: calc(var(--px, 0) * var(--depth) * 1px)
+      calc(var(--py, 0) * var(--depth) * 1px);
+    transition: translate 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    animation: hero-icon-pop 0.9s cubic-bezier(0.34, 1.56, 0.64, 1)
+      var(--delay) forwards;
+  }
+
+  .hero-icon-drift {
+    transform: rotate(var(--rot));
+    animation: hero-icon-drift var(--dur) ease-in-out var(--delay) infinite;
+  }
+
+  @keyframes hero-icon-pop {
+    to {
+      opacity: 0.22;
+      scale: 1;
+    }
+  }
+
+  @keyframes hero-icon-drift {
+    0%,
+    100% {
+      transform: translate3d(0, 0, 0) rotate(var(--rot));
+    }
+    33% {
+      transform: translate3d(8px, -16px, 0) rotate(calc(var(--rot) + 10deg));
+    }
+    66% {
+      transform: translate3d(-6px, -6px, 0) rotate(calc(var(--rot) - 8deg));
+    }
+  }
+
+  :global(.dark) .hero-icon {
+    animation-name: hero-icon-pop-dark;
+  }
+
+  @keyframes hero-icon-pop-dark {
+    to {
+      opacity: 0.3;
+      scale: 1;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-icon,
+    :global(.dark) .hero-icon {
+      animation: none;
+      opacity: 0.22;
+      scale: 1;
+      translate: none;
+    }
+    .hero-icon-drift {
+      animation: none;
+    }
+  }
+</style>
+
+<script>
+  // Subtle pointer parallax for the floating icons (fine pointers only).
+  const hero = document.querySelector<HTMLElement>('[data-hero]');
+  const motionOk = window.matchMedia(
+    '(pointer: fine) and (prefers-reduced-motion: no-preference)'
+  ).matches;
+
+  if (hero && motionOk) {
+    let frame = 0;
+    hero.addEventListener('pointermove', (e) => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const rect = hero.getBoundingClientRect();
+        // Normalize to -1..1 around the section's centre
+        const x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+        const y = ((e.clientY - rect.top) / rect.height) * 2 - 1;
+        hero.style.setProperty('--px', x.toFixed(3));
+        hero.style.setProperty('--py', y.toFixed(3));
+      });
+    });
+    hero.addEventListener('pointerleave', () => {
+      hero.style.setProperty('--px', '0');
+      hero.style.setProperty('--py', '0');
+    });
+  }
+</script>

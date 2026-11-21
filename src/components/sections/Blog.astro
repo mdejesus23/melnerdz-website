@@ -22,14 +22,14 @@ const formatDate = (date: Date) => {
 
 <section class="container-page py-16 md:py-24 lg:py-28">
   <!-- Divider -->
-  <div class="mb-12 flex items-center gap-4 md:mb-16">
+  <div data-reveal="fade" class="mb-12 flex items-center gap-4 md:mb-16">
     <div class="h-px flex-1 bg-gradient-to-r from-transparent via-border to-transparent"></div>
     <span class="rounded-full border border-border/50 bg-bg-secondary/30 px-4 py-1.5 text-[10px] font-semibold uppercase tracking-[0.15em] text-text-muted backdrop-blur-sm">Latest Posts</span>
     <div class="h-px flex-1 bg-gradient-to-r from-transparent via-border to-transparent"></div>
   </div>
 
   <!-- Section header -->
-  <div class="mb-10 flex flex-col justify-between gap-4 md:mb-14 md:flex-row md:items-end">
+  <div data-reveal class="mb-10 flex flex-col justify-between gap-4 md:mb-14 md:flex-row md:items-end">
     <div>
       <span class="mb-3 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.15em] text-accent-foreground">
         <span class="h-px w-8 bg-accent/50"></span>
@@ -51,7 +51,7 @@ const formatDate = (date: Date) => {
   </div>
 
   <!-- Blog cards grid -->
-  <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+  <div data-reveal-stagger class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
     {
       latestBlogs.map((blog, index) => (
         <article

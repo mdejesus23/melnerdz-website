@@ -86,26 +86,26 @@ code:not(pre code) {
     --color-primary-foreground: #ffffff;
 
     /* Blue accent — eyebrows, links, active nav */
-    --color-accent: #4f6bed;
-    --color-accent-light: #7189f2;
-    --color-accent-foreground: #3f57d1;
-    --color-accent-muted: rgba(79, 107, 237, 0.1);
+    --color-accent: #3b55d9;
+    --color-accent-light: #5a72e6;
+    --color-accent-foreground: #3046c2;
+    --color-accent-muted: rgba(59, 85, 217, 0.1);
 
-    --color-text-muted: #64748b;
+    --color-text-muted: #475569;
     --color-border: #e8eaef;
     --color-glass: rgba(255, 255, 255, 0.85);
-    --color-subtle: #94a3b8;
-    --color-muted: #94a3b8;
+    --color-subtle: #64748b;
+    --color-muted: #64748b;
     --color-danger: #dc2626;
     --color-success: #16a34a;
     --color-warning: #d97706;
 
     /* Legacy mappings kept so untouched pages stay coherent */
     --color-pblue: #ffffff;
-    --color-lblue: #4f6bed;
-    --color-lorange: #7189f2;
+    --color-lblue: #3b55d9;
+    --color-lorange: #5a72e6;
     --color-project: #ffffff;
-    --color-projectDesc: #64748b;
+    --color-projectDesc: #475569;
 
     /* Typography — geometric sans throughout, matching the design */
     --font-headfont: 'Fredoka', sans-serif;
@@ -377,6 +377,84 @@ code:not(pre code) {
     animation: none;
     opacity: 1;
     transform: none;
+  }
+}
+
+/* ---- Scroll reveal ----
+   Usage:
+     data-reveal            fade + slide up (default)
+     data-reveal="left"     slide in from the left   ("right" likewise)
+     data-reveal="zoom"     fade + scale up
+     data-reveal="fade"     opacity only
+     data-reveal-stagger    reveal each direct child in sequence (card grids)
+   `.is-visible` is added by the IntersectionObserver in MainLayout.
+   Content is only hidden when scripting is on and motion is allowed, so it
+   stays visible without JS and for reduced-motion users.
+   Animations (not transitions) are used so children keep their own hover
+   transitions, and the individual `translate`/`scale` properties compose
+   with any Tailwind `transform` utilities on the same element. */
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    translate: 0 32px;
+  }
+}
+
+@keyframes reveal-left {
+  from {
+    opacity: 0;
+    translate: -40px 0;
+  }
+}
+
+@keyframes reveal-right {
+  from {
+    opacity: 0;
+    translate: 40px 0;
+  }
+}
+
+@keyframes reveal-zoom {
+  from {
+    opacity: 0;
+    scale: 0.94;
+  }
+}
+
+@keyframes reveal-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  [data-reveal]:not(.is-visible),
+  [data-reveal-stagger]:not(.is-visible) > * {
+    opacity: 0;
+  }
+
+  [data-reveal].is-visible,
+  [data-reveal-stagger].is-visible > * {
+    animation: reveal-up 0.8s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+
+  [data-reveal='left'].is-visible {
+    animation-name: reveal-left;
+  }
+  [data-reveal='right'].is-visible {
+    animation-name: reveal-right;
+  }
+  [data-reveal='zoom'].is-visible {
+    animation-name: reveal-zoom;
+  }
+  [data-reveal='fade'].is-visible {
+    animation-name: reveal-fade;
+  }
+
+  /* --reveal-i is the child's index, set by the observer script */
+  [data-reveal-stagger].is-visible > * {
+    animation-duration: 0.7s;
+    animation-delay: calc(var(--reveal-i, 0) * 90ms);
   }
 }
 

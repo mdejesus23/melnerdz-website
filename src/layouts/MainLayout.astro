@@ -79,5 +79,49 @@ const { title, meta, structuredData, liturgy, ogData, fullWidth } = Astro.props;
 
     <Footer />
     <BackToTop />
+
+    <!-- Scroll reveal: adds `.is-visible` to [data-reveal] / [data-reveal-stagger]
+         elements as they enter the viewport (styles in index.css). Re-runs on
+         every client-side navigation. -->
+    <script>
+      const SELECTOR = '[data-reveal], [data-reveal-stagger]';
+      const MAX_STAGGER = 8; // cap so long grids don't wait seconds for the last item
+      let observer: IntersectionObserver | undefined;
+
+      const initReveal = () => {
+        observer?.disconnect();
+        const targets = document.querySelectorAll<HTMLElement>(SELECTOR);
+
+        targets.forEach((el) => {
+          if (!el.hasAttribute('data-reveal-stagger')) return;
+          Array.from(el.children).forEach((child, i) => {
+            (child as HTMLElement).style.setProperty(
+              '--reveal-i',
+              String(Math.min(i, MAX_STAGGER))
+            );
+          });
+        });
+
+        if (!('IntersectionObserver' in window)) {
+          targets.forEach((el) => el.classList.add('is-visible'));
+          return;
+        }
+
+        observer = new IntersectionObserver(
+          (entries, obs) => {
+            entries.forEach((entry) => {
+              if (!entry.isIntersecting) return;
+              entry.target.classList.add('is-visible');
+              obs.unobserve(entry.target); // animate once
+            });
+          },
+          // Trigger a little before the element is fully on screen
+          { threshold: 0.12, rootMargin: '0px 0px -8% 0px' }
+        );
+        targets.forEach((el) => observer!.observe(el));
+      };
+
+      document.addEventListener('astro:page-load', initReveal);
+    </script>
   </body>
 </html>

@@ -23,7 +23,7 @@ const featuredProjects = (featured.length ? featured : allProjects)
 <section id="projects" class="scroll-mt-20 bg-bg-secondary py-16 md:py-24">
   <div class="container-page">
     <!-- Section header -->
-    <div
+    <div data-reveal
       class="mb-10 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between"
     >
       <div>
@@ -53,7 +53,7 @@ const featuredProjects = (featured.length ? featured : allProjects)
     </div>
 
     <!-- Cards -->
-    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+    <div data-reveal-stagger class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
       {
         featuredProjects.map((project) => (
           <article class="hover-lift group overflow-hidden rounded-xl border border-border bg-bg-card">
