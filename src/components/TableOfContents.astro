@@ -17,16 +17,16 @@ const filteredHeadings = headings.filter((h) => h.depth >= 2 && h.depth <= 3);
 
 {
   filteredHeadings.length > 0 && (
-    <nav class="toc" aria-label="Table of contents">
-      <h2 class="mb-4 text-sm font-semibold uppercase tracking-wider text-text-muted">
+    <nav class="toc card p-5" aria-label="Table of contents">
+      <h2 class="mb-4 font-headfont text-xs font-semibold uppercase tracking-[0.14em] text-text-muted">
         On this page
       </h2>
-      <ul class="space-y-2 text-sm">
+      <ul class="space-y-0.5 border-l-2 border-border text-sm">
         {filteredHeadings.map((heading) => (
-          <li class={heading.depth === 3 ? 'ml-4' : ''}>
+          <li class={heading.depth === 3 ? 'pl-3' : ''}>
             <a
               href={`#${heading.slug}`}
-              class="toc-link block py-1 text-text-muted transition-colors duration-200 hover:text-accent"
+              class="toc-link -ml-0.5 block border-l-2 border-transparent py-1.5 pl-4 leading-snug text-text-muted transition-colors duration-200 hover:text-accent-foreground"
               data-heading={heading.slug}
             >
               {heading.text}
@@ -68,11 +68,11 @@ const filteredHeadings = headings.filter((h) => h.depth >= 2 && h.depth <= 3);
       tocLinks.forEach((link) => {
         const linkEl = link as HTMLAnchorElement;
         if (linkEl.dataset.heading === id) {
-          linkEl.classList.remove('text-text-muted');
-          linkEl.classList.add('text-accent', 'font-medium');
+          linkEl.classList.remove('text-text-muted', 'border-transparent');
+          linkEl.classList.add('text-accent-foreground', 'font-semibold', 'border-accent');
         } else {
-          linkEl.classList.remove('text-accent', 'font-medium');
-          linkEl.classList.add('text-text-muted');
+          linkEl.classList.remove('text-accent-foreground', 'font-semibold', 'border-accent');
+          linkEl.classList.add('text-text-muted', 'border-transparent');
         }
       });
     }

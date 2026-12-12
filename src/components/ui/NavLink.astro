@@ -22,14 +22,11 @@ const isActive =
   href={url}
   aria-current={isActive ? 'page' : undefined}
   class:list={[
-    'relative px-3 py-2 text-sm font-medium transition-colors lg:px-4',
-    isActive ? 'text-white' : 'text-text-muted hover:text-white',
+    'rounded-full px-3.5 py-2 font-headfont text-sm font-medium transition-colors lg:px-4',
+    isActive
+      ? 'bg-accent-muted text-accent-foreground'
+      : 'text-text-muted hover:bg-bg-secondary hover:text-white',
   ]}
 >
   {title}
-  {
-    isActive && (
-      <span class="absolute -bottom-0.5 left-1/2 h-0.5 w-5 -translate-x-1/2 rounded-full bg-accent" />
-    )
-  }
 </a>

@@ -1,0 +1,62 @@
+---
+import type { Testimonial } from '@/data/testimonials';
+
+interface Props {
+  testimonial: Testimonial;
+  size?: 'md' | 'lg';
+}
+
+const { testimonial, size = 'md' } = Astro.props;
+
+// Data has no avatar images, so cards use an initials monogram instead.
+const initials = testimonial.name
+  .split(/\s+/)
+  .map((part) => part[0])
+  .join('')
+  .slice(0, 2)
+  .toUpperCase();
+---
+
+<figure
+  class:list={[
+    'card card-interactive relative flex h-full flex-col',
+    size === 'lg' ? 'p-7 md:p-9' : 'p-7',
+  ]}
+>
+  <span
+    class="flex h-11 w-11 items-center justify-center rounded-2xl border-2 border-ink bg-brand text-onbrand shadow-[3px_3px_0_0_var(--color-ink)] dark:shadow-[3px_3px_0_0_var(--color-brand-light)]"
+    aria-hidden="true"
+  >
+    <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
+      <path
+        d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"
+      ></path>
+    </svg>
+  </span>
+
+  <blockquote
+    class:list={[
+      'mt-6 flex-1 leading-relaxed text-white',
+      size === 'lg' ? 'text-lg' : 'text-[0.95rem]',
+    ]}
+  >
+    “{testimonial.content}”
+  </blockquote>
+
+  <figcaption class="mt-7 flex items-center gap-3 border-t border-border pt-5">
+    <span
+      class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-accent-muted font-headfont text-sm font-semibold text-accent-foreground"
+      aria-hidden="true"
+    >
+      {initials}
+    </span>
+    <span class="min-w-0">
+      <span class="block truncate font-headfont font-semibold text-white">
+        {testimonial.name}
+      </span>
+      <span class="block truncate text-xs text-text-muted">
+        {testimonial.date}
+      </span>
+    </span>
+  </figcaption>
+</figure>

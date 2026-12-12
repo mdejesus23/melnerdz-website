@@ -1,0 +1,73 @@
+---
+/**
+ * Shared heading block: pill eyebrow, big title, optional lead and link.
+ * The title is a slot so callers can wrap a word in `.gradient-text`.
+ */
+interface Props {
+  eyebrow: string;
+  lead?: string;
+  href?: string;
+  linkLabel?: string;
+  align?: 'left' | 'center';
+  /** Use h1 on standalone pages, h2 inside the home page sections. */
+  as?: 'h1' | 'h2';
+  class?: string;
+}
+
+const {
+  eyebrow,
+  lead,
+  href,
+  linkLabel,
+  align = 'left',
+  as: Tag = 'h2',
+  class: className,
+} = Astro.props;
+const centered = align === 'center';
+---
+
+<div
+  data-reveal
+  class:list={[
+    'mb-12 flex flex-col gap-6 md:mb-14',
+    centered
+      ? 'items-center text-center'
+      : href && 'sm:flex-row sm:items-end sm:justify-between',
+    className,
+  ]}
+>
+  <div class:list={[centered && 'flex flex-col items-center']}>
+    <span class="eyebrow">{eyebrow}</span>
+    <Tag
+      class:list={[
+        'section-title',
+        Tag === 'h1' && '!text-[clamp(2.4rem,1.6rem+3vw,3.75rem)]',
+      ]}
+    >
+      <slot />
+    </Tag>
+    {lead && <p class:list={['section-lead', centered && 'mx-auto']}>{lead}</p>}
+  </div>
+
+  {
+    href && linkLabel && (
+      <a href={href} class="link-arrow shrink-0">
+        {linkLabel}
+        <svg
+          class="h-4 w-4"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+          stroke-width="2.2"
+          aria-hidden="true"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M17 8l4 4m0 0l-4 4m4-4H3"
+          />
+        </svg>
+      </a>
+    )
+  }
+</div>

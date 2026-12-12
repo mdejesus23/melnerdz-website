@@ -67,12 +67,22 @@ const { title, meta, structuredData, liturgy, ogData, fullWidth } = Astro.props;
 
     {
       fullWidth ? (
-        <main class="pt-16">
+        <main>
           <slot />
         </main>
       ) : (
-        <main class="container-page min-h-screen py-16 md:py-24">
-          <slot />
+        <main class="relative isolate">
+          {/* Ambient brand glow + grid behind each page's header */}
+          <div
+            class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[34rem] overflow-hidden"
+            aria-hidden="true"
+          >
+            <div class="bg-grid absolute inset-0" />
+            <div class="glow-blob left-1/2 top-[-12rem] h-[32rem] w-[48rem] -translate-x-1/2" />
+          </div>
+          <div class="container-page min-h-screen pb-20 pt-28 md:pb-28 md:pt-36">
+            <slot />
+          </div>
         </main>
       )
     }

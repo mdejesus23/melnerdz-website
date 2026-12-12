@@ -3,49 +3,34 @@ import NewsletterForm from '../forms/NewsletterFrom';
 const workerEndpoint = import.meta.env.WORKER_ENDPOINT;
 ---
 
-<section class="py-16 md:py-24">
-  <div class="relative overflow-hidden rounded-2xl border border-border/50 bg-bg-card/50 p-6 backdrop-blur-sm md:rounded-3xl md:p-10 lg:p-12">
-    <!-- Decorative elements -->
+<section class="pt-20 md:pt-28">
+  <div
+    data-reveal
+    class="card relative isolate overflow-hidden p-7 md:p-10 lg:p-12"
+  >
+    <div class="bg-grid absolute inset-0 -z-10" aria-hidden="true"></div>
     <div
-      class="absolute -right-16 -top-16 h-48 w-48 rounded-full bg-accent/[0.08] blur-3xl md:-right-20 md:-top-20 md:h-56 md:w-56"
-    >
-    </div>
-    <div
-      class="absolute -bottom-16 -left-16 h-40 w-40 rounded-full bg-accent/[0.05] blur-3xl md:-bottom-20 md:-left-20 md:h-48 md:w-48"
+      class="glow-blob -right-24 -top-24 -z-10 h-80 w-80"
+      aria-hidden="true"
     >
     </div>
 
-    <div class="relative grid items-center gap-8 md:grid-cols-2 md:gap-10 lg:gap-14">
-      <!-- Content -->
+    <div
+      class="grid items-center gap-8 md:grid-cols-2 md:gap-10 lg:gap-14"
+    >
       <div>
-        <span
-          class="mb-4 inline-flex items-center gap-2 rounded-full border border-accent/20 bg-accent/10 px-4 py-1.5 text-sm font-medium text-accent-foreground"
+        <span class="eyebrow">Newsletter</span>
+        <h2
+          class="mt-4 font-headfont text-2xl font-bold leading-tight text-white md:text-3xl lg:text-4xl"
         >
-          <svg
-            class="h-4 w-4"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-          >
-            <path
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              stroke-width="2"
-              d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
-            ></path>
-          </svg>
-          Newsletter
-        </span>
-        <h2 class="mb-4 font-headfont text-2xl font-bold leading-tight md:text-3xl lg:text-4xl">
           Stay in the <span class="gradient-text">loop</span>
         </h2>
-        <p class="max-w-md text-sm leading-relaxed text-text-muted md:text-base">
+        <p class="mt-3 max-w-md text-base leading-relaxed text-text-muted">
           Get the latest updates on my blog, projects, and tech insights
           delivered straight to your inbox. No spam, unsubscribe anytime.
         </p>
       </div>
 
-      <!-- Form -->
       <div class="relative">
         <NewsletterForm client:load workerEndpoint={workerEndpoint} />
       </div>

@@ -14,20 +14,21 @@ const { faqs, class: className = '' } = Astro.props;
 
 {
   faqs.length > 0 && (
-    <section class:list={['mt-12 border-t border-border pt-8', className]}>
-      <h2 class="mb-6 font-headfont text-2xl font-bold text-white">
+    <section class:list={['mt-14 border-t border-border pt-10', className]}>
+      <span class="eyebrow">FAQ</span>
+      <h2 class="mb-6 mt-3 font-headfont text-2xl font-bold text-white">
         Frequently Asked Questions
       </h2>
       <div class="space-y-3">
         {faqs.map((faq, index) => (
-          <details class="bg-bg-card/50 hover:border-accent/30 group rounded-xl border border-border backdrop-blur-sm transition-all duration-200">
-            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 p-4 font-medium text-white [&::-webkit-details-marker]:hidden">
+          <details class="card group transition-colors duration-200 hover:border-accent open:border-accent">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 p-5 font-headfont font-semibold text-white [&::-webkit-details-marker]:hidden">
               <span class="text-base md:text-lg">{faq.question}</span>
-              <span class="shrink-0 text-accent transition-transform duration-200 group-open:rotate-180">
+              <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-accent-muted text-accent-foreground transition-transform duration-300 group-open:rotate-180">
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
-                  width="20"
-                  height="20"
+                  width="18"
+                  height="18"
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
@@ -39,7 +40,7 @@ const { faqs, class: className = '' } = Astro.props;
                 </svg>
               </span>
             </summary>
-            <div class="px-4 pb-4 pt-0 leading-relaxed text-text-muted">
+            <div class="px-5 pb-5 pt-0 leading-relaxed text-text-muted">
               <p>{faq.answer}</p>
             </div>
           </details>

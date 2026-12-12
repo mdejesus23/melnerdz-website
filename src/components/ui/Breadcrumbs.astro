@@ -6,41 +6,39 @@ interface BreadcrumbItem {
 
 interface Props {
   items: BreadcrumbItem[];
+  class?: string;
 }
 
-const { items } = Astro.props;
+const { items, class: className } = Astro.props;
 ---
 
-<nav aria-label="Breadcrumb" class="mb-6">
-  <ol class="flex flex-wrap items-center gap-1 text-sm text-neutral-400">
+<nav aria-label="Breadcrumb" class:list={['mb-8', className]}>
+  <ol
+    class="inline-flex max-w-full flex-wrap items-center gap-1 rounded-full border border-border bg-bg-card px-4 py-1.5 text-sm text-text-muted"
+  >
     {
       items.map((item, index) => (
-        <li class="flex items-center">
+        <li class="flex min-w-0 items-center">
           {index > 0 && (
             <svg
-              class="mx-2 h-4 w-4 text-neutral-500"
+              class="mx-1.5 h-3.5 w-3.5 shrink-0 opacity-60"
               fill="none"
               stroke="currentColor"
+              stroke-width="2.4"
               viewBox="0 0 24 24"
               aria-hidden="true"
             >
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="2"
-                d="M9 5l7 7-7 7"
-              />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
             </svg>
           )}
           {item.href ? (
-            <a
-              href={item.href}
-              class="transition-colors hover:text-accent"
-            >
+            <a href={item.href} class="font-medium transition-colors hover:text-accent-foreground">
               {item.label}
             </a>
           ) : (
-            <span class="text-neutral-300">{item.label}</span>
+            <span class="max-w-[14rem] truncate font-semibold text-white sm:max-w-xs" aria-current="page">
+              {item.label}
+            </span>
           )}
         </li>
       ))

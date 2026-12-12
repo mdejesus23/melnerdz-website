@@ -14,63 +14,102 @@ import ReactIcon from '../ui/icons/tech/React.astro';
 import RedisIcon from '../ui/icons/tech/Redis.astro';
 import SupabaseIcon from '../ui/icons/tech/Supabase.astro';
 import TypescriptIcon from '../ui/icons/tech/Typescript.astro';
+import SectionHeader from '../ui/SectionHeader.astro';
 
-const stack = [
-  { name: 'TypeScript', Icon: TypescriptIcon },
-  { name: 'React', Icon: ReactIcon },
-  { name: 'Next.js', Icon: NextIcon },
-  { name: 'Astro', Icon: AstroIcon },
-  { name: 'Node.js', Icon: NodeIcon },
-  { name: 'Nest.js', Icon: NestIcon },
-  { name: 'Python', Icon: PythonIcon },
-  { name: 'PostgreSQL', Icon: PostgresIcon },
-  { name: 'MongoDB', Icon: MongoIcon },
-  { name: 'Supabase', Icon: SupabaseIcon },
-  { name: 'Redis', Icon: RedisIcon },
-  { name: 'Docker', Icon: DockerIcon },
-  { name: 'OpenAI', Icon: OpenAiIcon },
-  { name: 'Claude', Icon: ClaudeIcon },
-  { name: 'Git', Icon: GitIcon },
+const groups = [
+  {
+    title: 'Frontend',
+    blurb: 'Interfaces that are fast, accessible and pleasant to use.',
+    items: [
+      { name: 'TypeScript', Icon: TypescriptIcon },
+      { name: 'React', Icon: ReactIcon },
+      { name: 'Next.js', Icon: NextIcon, mono: true },
+      { name: 'Astro', Icon: AstroIcon },
+    ],
+  },
+  {
+    title: 'Backend & Data',
+    blurb: 'APIs, services and the data layer behind them.',
+    items: [
+      { name: 'Node.js', Icon: NodeIcon },
+      { name: 'Nest.js', Icon: NestIcon },
+      { name: 'Python', Icon: PythonIcon },
+      { name: 'PostgreSQL', Icon: PostgresIcon },
+      { name: 'MongoDB', Icon: MongoIcon },
+      { name: 'Supabase', Icon: SupabaseIcon },
+      { name: 'Redis', Icon: RedisIcon },
+    ],
+  },
+  {
+    title: 'AI & Tooling',
+    blurb: 'Shipping, automating and building with LLMs.',
+    items: [
+      { name: 'OpenAI', Icon: OpenAiIcon, mono: true },
+      { name: 'Claude', Icon: ClaudeIcon },
+      { name: 'Docker', Icon: DockerIcon },
+      { name: 'Git', Icon: GitIcon },
+    ],
+  },
 ];
 ---
 
-<section class="py-16 md:py-24">
+<section class="section">
   <div class="container-page">
-    <div data-reveal class="mb-10">
-      <p class="eyebrow">Tech Stack</p>
-      <h2 class="mt-2 text-2xl font-bold text-white md:text-3xl">
-        Technologies I Use
-      </h2>
-    </div>
-
-    <div data-reveal-stagger
-      class="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-8"
+    <SectionHeader
+      eyebrow="Tech Stack"
+      href="/about"
+      linkLabel="More about my skills"
     >
+      Tools I <span class="gradient-text">build with</span>
+    </SectionHeader>
+
+    <!-- Bento grid: backend gets the wide tile since it has the most items -->
+    <div data-reveal-stagger class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
       {
-        stack.map(({ name, Icon }) => (
-          <div class="tech-tile flex items-center justify-center gap-2 rounded-lg border border-border bg-bg-card px-3 py-3 transition-colors hover:border-accent">
-            <span class="tech-icon inline-flex shrink-0">
-              <Icon />
-            </span>
-            <span class="truncate text-xs font-medium text-white">{name}</span>
+        groups.map((group, i) => (
+          <div
+            class:list={[
+              'card card-interactive flex flex-col p-6 md:p-7',
+              i === 1 && 'md:row-span-2 lg:row-span-1',
+            ]}
+          >
+            <div class="flex items-center justify-between">
+              <h3 class="font-headfont text-lg font-semibold text-white">
+                {group.title}
+              </h3>
+              <span class="font-headfont text-sm font-semibold text-accent-foreground">
+                {String(group.items.length).padStart(2, '0')}
+              </span>
+            </div>
+            <p class="mt-1.5 text-sm text-text-muted">{group.blurb}</p>
+
+            <ul class="mt-6 grid grid-cols-2 gap-2.5">
+              {group.items.map(({ name, Icon, mono }: { name: string; Icon: any; mono?: boolean }) => (
+                <li class="flex items-center gap-2.5 rounded-xl border border-border bg-bg-primary px-3 py-2.5 transition-colors hover:border-accent">
+                  <span class:list={['tech-icon inline-flex shrink-0', mono && 'tech-icon-mono']}>
+                    <Icon />
+                  </span>
+                  <span class="truncate text-[0.8rem] font-semibold text-white">
+                    {name}
+                  </span>
+                </li>
+              ))}
+            </ul>
           </div>
         ))
       }
-
-      <a
-        href="/about"
-        class="flex items-center justify-center gap-2 rounded-lg border border-border bg-bg-card px-3 py-3 transition-colors hover:border-accent"
-      >
-        <span class="text-text-muted" aria-hidden="true">•••</span>
-        <span class="text-xs font-medium text-white">More</span>
-      </a>
     </div>
   </div>
 </section>
 
 <style>
   .tech-icon :global(svg) {
-    height: 1.1rem;
-    width: 1.1rem;
+    height: 1.15rem;
+    width: 1.15rem;
+  }
+
+  /* OpenAI / Next.js logos are hard-coded white: flip them on light tiles */
+  :global(html:not(.dark)) .tech-icon-mono :global(svg) {
+    filter: invert(1);
   }
 </style>

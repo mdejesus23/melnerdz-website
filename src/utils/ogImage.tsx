@@ -117,7 +117,7 @@ function OGTemplate({
         width: '100%',
         display: 'flex',
         flexDirection: 'column',
-        backgroundColor: '#0a0a0a',
+        backgroundColor: '#080d1a',
         position: 'relative',
         overflow: 'hidden',
       }}
@@ -146,7 +146,7 @@ function OGTemplate({
           right: 0,
           bottom: 0,
           background: imageBase64
-            ? 'linear-gradient(to bottom, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.85) 100%)'
+            ? 'linear-gradient(to bottom, rgba(8,13,26,0.72) 0%, rgba(8,13,26,0.9) 100%)'
             : 'transparent',
         }}
       />
@@ -163,7 +163,7 @@ function OGTemplate({
               height: '400px',
               borderRadius: '50%',
               background:
-                'radial-gradient(circle, rgba(250, 204, 21, 0.15) 0%, transparent 70%)',
+                'radial-gradient(circle, rgba(79, 107, 237, 0.15) 0%, transparent 70%)',
             }}
           />
           <div
@@ -175,7 +175,7 @@ function OGTemplate({
               height: '500px',
               borderRadius: '50%',
               background:
-                'radial-gradient(circle, rgba(250, 204, 21, 0.1) 0%, transparent 70%)',
+                'radial-gradient(circle, rgba(79, 107, 237, 0.1) 0%, transparent 70%)',
             }}
           />
         </>
@@ -221,8 +221,8 @@ function OGTemplate({
               display: 'flex',
               alignItems: 'center',
               gap: '8px',
-              backgroundColor: 'rgba(250, 204, 21, 0.2)',
-              border: '1px solid rgba(250, 204, 21, 0.4)',
+              backgroundColor: 'rgba(79, 107, 237, 0.2)',
+              border: '1px solid rgba(79, 107, 237, 0.4)',
               borderRadius: '9999px',
               padding: '8px 20px',
             }}
@@ -403,7 +403,7 @@ export async function generateOGImage(
       : '';
 
     const typeLabel = type === 'blog' ? 'Blog Post' : 'Project';
-    const accentColor = '#facc15'; // Yellow accent from theme
+    const accentColor = '#8196F5'; // Light brand blue (from the NERDZ logo), legible on navy
 
     const element = OGTemplate({
       title,

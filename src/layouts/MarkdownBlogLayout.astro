@@ -148,14 +148,18 @@ const breadcrumbSchema = {
     image: ogImagePath,
   }}
 >
-  <section class="mx-auto max-w-screen-xl py-6">
-    <Breadcrumbs items={breadcrumbItems} />
-    <h1 class="mb-4 text-center font-headfont text-3xl font-bold">
-      {data.title}
-    </h1>
-
-    <p class="mb-10 text-center text-sm text-neutral-500 dark:text-neutral-400">
-      {
+  <section class="mx-auto max-w-screen-xl">
+    <header class="mx-auto mb-12 flex max-w-3xl flex-col items-center text-center md:mb-16">
+      <Breadcrumbs items={breadcrumbItems} />
+      <h1 class="font-headfont text-[clamp(2rem,1.4rem+2.6vw,3.25rem)] font-bold leading-[1.1] tracking-tight text-white">
+        {data.title}
+      </h1>
+      <div class="mt-6 flex flex-wrap items-center justify-center gap-2.5">
+        <span class="chip">
+          <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+          </svg>
+          {
         data.pubDate
           ? new Date(data.pubDate).toLocaleDateString('en-US', {
               year: 'numeric',
@@ -164,44 +168,37 @@ const breadcrumbSchema = {
             })
           : ''
       }
-      &nbsp; • &nbsp;
-      {readTime} min read
-    </p>
-
-    <button
-      class="bookmark-btn tooltip flex-shrink-0 p-1 text-text-muted transition-colors hover:text-accent"
-      data-article-id={slug}
-      data-article-title={data.title}
-      aria-label="Bookmark article"
-    >
-      <svg
-        class="bookmark-icon h-5 w-5"
-        fill="none"
-        viewBox="0 0 24 24"
-        stroke="currentColor"
-        stroke-width="2"
+        </span>
+        <span class="chip chip-accent">
+          <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          {readTime} min read
+        </span>
+      <button
+        type="button"
+        class="bookmark-btn icon-btn h-9 w-9"
+        data-article-id={slug}
+        data-article-title={data.title}
+        aria-label="Bookmark article"
+        title="Bookmark article"
       >
-        <path
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"></path>
-      </svg>
-      <svg
-        class="bookmark-icon-filled hidden h-5 w-5"
-        fill="currentColor"
-        viewBox="0 0 24 24"
-      >
-        <path d="M5 5a2 2 0 012-2h10a2 2v16l-7-3.5L5 21V5z"></path>
-      </svg>
-      <span class="tooltiptext">Bookmark article</span>
-    </button>
+        <svg class="bookmark-icon h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"></path>
+        </svg>
+        <svg class="bookmark-icon-filled hidden h-4 w-4" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"></path>
+        </svg>
+      </button>
+      </div>
+    </header>
 
     <div class="relative flex flex-col gap-10 lg:flex-row">
       <!-- Table of Contents - Left Sidebar -->
       {
         headings.length > 0 && (
           <aside class="hidden w-64 shrink-0 lg:block">
-            <div class="sticky top-24">
+            <div class="sticky top-28">
               <TableOfContents headings={headings} />
             </div>
           </aside>
@@ -217,7 +214,7 @@ const breadcrumbSchema = {
             src={(data as Blog).image.src}
             alt={(data as Blog).image.alt}
             sizes="(max-width: 1024px) 100vw, 700px"
-            class="h-auto w-full rounded-md"
+            class="h-auto w-full rounded-[1.25rem] border border-border"
           />
         </figure>
         <Prose>
@@ -232,7 +229,8 @@ const breadcrumbSchema = {
 
 <style>
   .bookmark-btn.bookmarked {
-    color: var(--color-accent);
+    color: var(--color-accent-foreground);
+    border-color: var(--color-accent);
   }
 
   .bookmark-btn.bookmarked .bookmark-icon {
@@ -243,33 +241,6 @@ const breadcrumbSchema = {
     display: block;
   }
 
-  /* Tooltip styles */
-  .tooltip {
-    position: relative;
-    display: inline-block;
-  }
-
-  .tooltip .tooltiptext {
-    visibility: hidden;
-    width: 120px;
-    background-color: var(--color-bg-secondary);
-    color: var(--color-text-muted);
-    text-align: center;
-    border-radius: 4px;
-    padding: 5px;
-    position: absolute;
-    z-index: 1;
-    bottom: 125%;
-    left: 50%;
-    margin-left: -60px;
-    opacity: 0;
-    transition: opacity 0.3s;
-  }
-
-  .tooltip:hover .tooltiptext {
-    visibility: visible;
-    opacity: 1;
-  }
 </style>
 
 <script>

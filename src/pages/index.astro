@@ -7,6 +7,7 @@ import Certifications from '../components/sections/Certifications.astro';
 import About from '../components/sections/About.astro';
 import Testimonials from '../components/sections/Testimonials.astro';
 import Blog from '../components/sections/Blog.astro';
+import ContactCTA from '../components/sections/ContactCTA.astro';
 import { SITE, ISPARTOF } from '../data/constant';
 
 const canonical = Astro.url.href;
@@ -37,4 +38,5 @@ const description: string =
   <About />
   <Blog />
   <Testimonials />
+  <ContactCTA />
 </MainLayout>

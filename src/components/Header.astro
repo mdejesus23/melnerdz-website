@@ -1,26 +1,30 @@
 ---
 import { navLinks } from '@/data/navLinks';
+import { socials } from '@/data/socials';
 import NavLink from './ui/NavLink.astro';
 import ThemeToggle from './ui/ThemeToggle.astro';
-import MenuOpen from './ui/icons/MenuOpen.astro';
 import NerdzLogo from '@/images/nerdz-logo.svg';
 ---
 
 <header
   id="main-header"
-  class="bg-bg-primary/80 fixed left-0 right-0 top-0 z-50 border-b border-transparent backdrop-blur-md transition-colors duration-300"
+  class="fixed inset-x-0 top-0 z-50 px-3 pt-3 transition-[padding] duration-300 sm:px-4"
 >
-  <div class="container-page flex h-16 items-center justify-between gap-4">
+  <div
+    id="main-header-bar"
+    class="glass mx-auto flex h-14 max-w-6xl items-center justify-between gap-4 rounded-full py-2 pl-5 pr-2 shadow-[0_8px_30px_-12px_rgba(15,23,42,0.25)] transition-all duration-300"
+  >
     <!-- Logo -->
-    <a href="/" class="flex items-center" aria-label="Melnard De Jesus — home">
-      <NerdzLogo class="h-8 w-auto" aria-hidden="true" />
+    <a
+      href="/"
+      class="flex shrink-0 items-center transition-transform duration-300 hover:-rotate-2 hover:scale-105"
+      aria-label="Melnard De Jesus — home"
+    >
+      <NerdzLogo class="h-7 w-auto" aria-hidden="true" />
     </a>
 
-    <!-- Desktop navigation (centred) -->
-    <nav
-      class="absolute left-1/2 hidden -translate-x-1/2 items-center md:flex"
-      aria-label="Main navigation"
-    >
+    <!-- Desktop navigation -->
+    <nav class="hidden items-center gap-1 md:flex" aria-label="Main navigation">
       {
         navLinks.map((link) => (
           <NavLink
@@ -35,14 +39,20 @@ import NerdzLogo from '@/images/nerdz-logo.svg';
     <!-- Right side controls -->
     <div class="flex items-center gap-2">
       <ThemeToggle />
+      <a href="/contact" class="btn btn-primary btn-sm hidden lg:inline-flex">
+        Let's talk
+      </a>
       <button
         id="mobile-menu"
-        class="flex h-10 w-10 flex-col items-center justify-center rounded-full border border-border transition-colors hover:border-accent md:hidden"
+        class="icon-btn flex-col md:hidden"
         aria-controls="navbar-collapse"
         aria-label="Toggle navigation"
         aria-expanded="false"
+        type="button"
       >
-        <MenuOpen />
+        <span class="bar1"></span>
+        <span class="bar2"></span>
+        <span class="bar3"></span>
       </button>
     </div>
   </div>
@@ -51,107 +61,115 @@ import NerdzLogo from '@/images/nerdz-logo.svg';
 <!-- Mobile navigation -->
 <nav
   id="navbar-collapse"
-  class="fixed inset-0 z-40 flex translate-x-full flex-col bg-bg-primary transition-transform duration-300 ease-in-out md:hidden"
+  class="invisible fixed inset-0 z-40 flex flex-col bg-bg-primary opacity-0 backdrop-blur-xl transition-all duration-300 ease-out md:hidden"
   aria-label="Mobile navigation"
 >
-  <div class="flex flex-1 flex-col items-center justify-center gap-7 p-8">
+  <div class="bg-grid pointer-events-none absolute inset-0" aria-hidden="true">
+  </div>
+  <div
+    class="relative flex flex-1 flex-col items-start justify-center gap-2 px-8 pt-20"
+  >
     {
-      navLinks.map((link) => (
+      navLinks.map((link, i) => (
         <a
           href={link.url}
-          class="nav-mobile-link text-2xl font-semibold text-white transition-colors hover:text-accent"
+          class="nav-mobile-link group flex items-baseline gap-4 py-1 font-headfont text-4xl font-semibold text-white transition-colors hover:text-accent"
+          style={`--i:${i}`}
         >
+          <span class="font-bodyfont text-xs font-bold text-accent-foreground">
+            {String(i + 1).padStart(2, '0')}
+          </span>
           {link.title}
         </a>
       ))
     }
   </div>
 
-  <div class="flex justify-center gap-5 border-t border-border p-8">
-    <a
-      href="https://github.com/mdejesus23"
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label="GitHub"
-      class="text-text-muted transition-colors hover:text-accent"
-    >
-      <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
-        <path
-          d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"
-        ></path>
-      </svg>
-    </a>
-    <a
-      href="https://www.linkedin.com/in/melnard-de-jesus-279132278"
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label="LinkedIn"
-      class="text-text-muted transition-colors hover:text-accent"
-    >
-      <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
-        <path
-          d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.225 0z"
-        ></path>
-      </svg>
-    </a>
-    <a
-      href="https://www.facebook.com/dejesusmelnard"
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label="Facebook"
-      class="text-text-muted transition-colors hover:text-accent"
-    >
-      <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
-        <path
-          d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"
-        ></path>
-      </svg>
-    </a>
+  <div class="relative flex items-center justify-between border-t border-border px-8 py-6">
+    <a href="/contact" class="btn btn-primary btn-sm">Let's talk</a>
+    <div class="flex gap-2">
+      {
+        socials.map((social) => (
+          <a
+            href={social.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={social.label}
+            class="icon-btn"
+          >
+            <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 24 24">
+              <path d={social.path} />
+            </svg>
+          </a>
+        ))
+      }
+    </div>
   </div>
 </nav>
 
+<style>
+  /* Links slide in one after another when the menu opens */
+  .nav-mobile-link {
+    opacity: 0;
+    transform: translateY(12px);
+    transition:
+      opacity 0.4s ease,
+      transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+      color 0.2s ease;
+  }
+
+  #navbar-collapse.is-open .nav-mobile-link {
+    opacity: 1;
+    transform: none;
+    transition-delay: calc(var(--i) * 50ms + 80ms), calc(var(--i) * 50ms + 80ms), 0s;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .nav-mobile-link {
+      opacity: 1;
+      transform: none;
+    }
+  }
+</style>
+
 <script>
   document.addEventListener('astro:page-load', () => {
-    const header = document.getElementById('main-header');
+    const headerBar = document.getElementById('main-header-bar');
     const toggleButton = document.getElementById('mobile-menu');
     const mobileNav = document.getElementById('navbar-collapse');
     const mobileLinks = document.querySelectorAll('.nav-mobile-link');
 
-    // Add a hairline border once the page is scrolled
+    // Tighten the floating bar once the page is scrolled
     const handleScroll = () => {
-      if (!header) return;
-      header.classList.toggle('border-border', window.scrollY > 8);
-      header.classList.toggle('border-transparent', window.scrollY <= 8);
+      if (!headerBar) return;
+      headerBar.classList.toggle('max-w-5xl', window.scrollY > 24);
+      headerBar.classList.toggle('max-w-6xl', window.scrollY <= 24);
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
     handleScroll();
 
-    const closeMenu = () => {
+    const setOpen = (open: boolean) => {
       if (!toggleButton || !mobileNav) return;
-      toggleButton.classList.remove('change');
-      toggleButton.setAttribute('aria-expanded', 'false');
-      mobileNav.classList.add('translate-x-full');
-      document.body.style.overflow = '';
+      toggleButton.classList.toggle('change', open);
+      toggleButton.setAttribute('aria-expanded', String(open));
+      mobileNav.classList.toggle('is-open', open);
+      mobileNav.classList.toggle('invisible', !open);
+      mobileNav.classList.toggle('opacity-0', !open);
+      document.body.style.overflow = open ? 'hidden' : '';
     };
 
     if (toggleButton && mobileNav) {
       toggleButton.addEventListener('click', () => {
-        const isOpen = !mobileNav.classList.contains('translate-x-full');
-        if (isOpen) {
-          closeMenu();
-        } else {
-          toggleButton.classList.add('change');
-          toggleButton.setAttribute('aria-expanded', 'true');
-          mobileNav.classList.remove('translate-x-full');
-          document.body.style.overflow = 'hidden';
-        }
+        setOpen(!mobileNav.classList.contains('is-open'));
       });
 
-      mobileLinks.forEach((link) => link.addEventListener('click', closeMenu));
+      mobileLinks.forEach((link) =>
+        link.addEventListener('click', () => setOpen(false))
+      );
 
       document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') closeMenu();
+        if (e.key === 'Escape') setOpen(false);
       });
     }
   });

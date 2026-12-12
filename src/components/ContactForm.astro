@@ -23,8 +23,9 @@ const autoResponseMessage: string =
   <input type="hidden" name="_autoresponse" value=`${autoResponseMessage}` />
 
   <!-- Name field -->
+  <div class="grid gap-5 sm:grid-cols-2">
   <div>
-    <label for="name" class="mb-2 block text-sm font-medium text-white">
+    <label for="name" class="mb-2 block font-headfont text-sm font-semibold text-white">
       Name <span class="text-accent">*</span>
     </label>
     <input
@@ -32,14 +33,14 @@ const autoResponseMessage: string =
       type="text"
       id="name"
       name="name"
-      class="bg-bg-secondary/60 focus:border-accent/50 focus:ring-accent/20 w-full rounded-xl border border-border px-4 py-3.5 text-white placeholder-text-muted backdrop-blur-sm transition-all duration-300 focus:outline-none focus:ring-2 dark:bg-accent-muted dark:text-white"
+      class="input"
       placeholder="Your name"
     />
   </div>
 
   <!-- Email field -->
   <div>
-    <label for="email" class="mb-2 block text-sm font-medium text-white">
+    <label for="email" class="mb-2 block font-headfont text-sm font-semibold text-white">
       Email <span class="text-accent">*</span>
     </label>
     <input
@@ -47,28 +48,29 @@ const autoResponseMessage: string =
       type="email"
       id="email"
       name="email"
-      class="bg-bg-secondary/60 focus:border-accent/50 focus:ring-accent/20 w-full rounded-xl border border-border px-4 py-3.5 text-white placeholder-text-muted backdrop-blur-sm transition-all duration-300 focus:outline-none focus:ring-2 dark:bg-accent-muted dark:text-white"
+      class="input"
       placeholder="your@email.com"
     />
+  </div>
   </div>
 
   <!-- Subject field (optional) -->
   <div>
-    <label for="subject" class="mb-2 block text-sm font-medium text-white">
+    <label for="subject" class="mb-2 block font-headfont text-sm font-semibold text-white">
       Subject
     </label>
     <input
       type="text"
       id="subject"
       name="subject"
-      class="bg-bg-secondary/60 focus:border-accent/50 focus:ring-accent/20 w-full rounded-xl border border-border px-4 py-3.5 text-white placeholder-text-muted backdrop-blur-sm transition-all duration-300 focus:outline-none focus:ring-2 dark:bg-accent-muted dark:text-white"
+      class="input"
       placeholder="What's this about?"
     />
   </div>
 
   <!-- Message field -->
   <div>
-    <label for="message" class="mb-2 block text-sm font-medium text-white">
+    <label for="message" class="mb-2 block font-headfont text-sm font-semibold text-white">
       Message <span class="text-accent">*</span>
     </label>
     <textarea
@@ -76,16 +78,13 @@ const autoResponseMessage: string =
       id="message"
       name="message"
       rows="5"
-      class="bg-bg-secondary/60 focus:border-accent/50 focus:ring-accent/20 w-full resize-none rounded-xl border border-border px-4 py-3.5 text-white placeholder-text-muted backdrop-blur-sm transition-all duration-300 focus:outline-none focus:ring-2 dark:bg-accent-muted dark:text-white"
+      class="input resize-none"
       placeholder="Tell me about your project or inquiry..."></textarea>
   </div>
 
   <!-- Submit button -->
-  <button
-    type="submit"
-    class="group relative w-full overflow-hidden rounded-xl bg-accent py-3.5 font-medium text-bg-primary transition-all duration-300 hover:shadow-glow"
-  >
-    <span class="relative z-10 flex items-center justify-center gap-2">
+  <button type="submit" class="btn btn-primary group w-full">
+    <span class="flex items-center justify-center gap-2">
       Send Message
       <svg
         class="h-4 w-4 transition-transform group-hover:translate-x-1"
@@ -100,10 +99,6 @@ const autoResponseMessage: string =
           d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path>
       </svg>
     </span>
-    <div
-      class="absolute inset-0 -translate-x-full bg-accent-light transition-transform duration-300 group-hover:translate-x-0"
-    >
-    </div>
   </button>
 
   <p class="text-center text-xs text-text-muted">

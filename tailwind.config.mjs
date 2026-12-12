@@ -15,6 +15,12 @@ export default {
         'accent-light': 'var(--color-accent-light)',
         'accent-foreground': 'var(--color-accent-foreground)',
         'accent-muted': 'var(--color-accent-muted)',
+        // Literal white for text/icons sitting on brand-blue surfaces
+        // (`white` is the theme's foreground token, navy in light mode)
+        onbrand: '#ffffff',
+        brand: 'var(--color-brand)',
+        'brand-light': 'var(--color-brand-light)',
+        ink: 'var(--color-ink)',
         primary: 'var(--color-primary)',
         'primary-hover': 'var(--color-primary-hover)',
         'primary-foreground': 'var(--color-primary-foreground)',
@@ -44,6 +50,9 @@ export default {
         card: '0 1px 3px rgba(15, 23, 42, 0.06)',
         'card-hover': '0 12px 28px rgba(15, 23, 42, 0.1)',
         projectCard: '0 1px 3px rgba(15, 23, 42, 0.06)',
+        // Hard offset shadow echoing the logo's blue outer stroke
+        sticker: '8px 8px 0 0 var(--color-brand)',
+        'sticker-sm': '4px 4px 0 0 var(--color-brand)',
       },
       typography: () => ({
         DEFAULT: {

@@ -74,11 +74,15 @@ export default function NewsletterForm({
 
   return (
     <div className="w-full">
-      <form onSubmit={handleSubmit} className="flex flex-col gap-3 sm:flex-row">
+      <form
+        onSubmit={handleSubmit}
+        className="flex flex-col gap-3 sm:flex-row sm:items-center"
+      >
         <div className="relative flex-1">
           <input
             type="email"
-            className="bg-bg-secondary/60 focus:border-accent/50 focus:ring-accent/20 w-full rounded-xl border border-border px-5 py-3.5 text-white placeholder-text-muted backdrop-blur-sm transition-all duration-300 focus:outline-none focus:ring-2 dark:text-black"
+            aria-label="Email address"
+            className="input rounded-full px-5"
             placeholder="Enter your email"
             value={email}
             onInput={(e) => setEmail((e.target as HTMLInputElement).value)}
@@ -86,10 +90,10 @@ export default function NewsletterForm({
         </div>
         <button
           type="submit"
-          className="group relative overflow-hidden rounded-xl bg-accent px-6 py-3.5 font-medium text-bg-primary transition-all duration-300 hover:shadow-glow disabled:opacity-50"
+          className="btn btn-primary group disabled:pointer-events-none disabled:opacity-60"
           disabled={loading}
         >
-          <span className="relative z-10 flex items-center justify-center gap-2">
+          <span className="flex items-center justify-center gap-2">
             {loading ? (
               <>
                 <svg className="h-4 w-4 animate-spin" viewBox="0 0 24 24">
@@ -129,10 +133,9 @@ export default function NewsletterForm({
               </>
             )}
           </span>
-          <div className="absolute inset-0 -translate-x-full bg-accent-light transition-transform duration-300 group-hover:translate-x-0" />
         </button>
       </form>
-      {message && <p className="mt-3 text-sm text-red-400">{message}</p>}
+      {message && <p className="mt-3 text-sm text-danger">{message}</p>}
       <p className="mt-4 text-xs text-text-muted">
         By subscribing, you agree to receive occasional updates. Unsubscribe
         anytime.

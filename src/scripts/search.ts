@@ -27,7 +27,7 @@ document.addEventListener('astro:page-load', () => {
     ],
   };
 
-  const SPINNER = `<span class="text-lblue"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" class="fill-current" viewBox="0 0 256 256" id="spinner"><path d="M236,128a108,108,0,0,1-216,0c0-42.52,24.73-81.34,63-98.9A12,12,0,1,1,93,50.91C63.24,64.57,44,94.83,44,128a84,84,0,0,0,168,0c0-33.17-19.24-63.43-49-77.09A12,12,0,1,1,173,29.1C211.27,46.66,236,85.48,236,128Z"></path><style>
+  const SPINNER = `<span class="flex justify-center py-6 text-accent"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" class="fill-current" viewBox="0 0 256 256" id="spinner"><path d="M236,128a108,108,0,0,1-216,0c0-42.52,24.73-81.34,63-98.9A12,12,0,1,1,93,50.91C63.24,64.57,44,94.83,44,128a84,84,0,0,0,168,0c0-33.17-19.24-63.43-49-77.09A12,12,0,1,1,173,29.1C211.27,46.66,236,85.48,236,128Z"></path><style>
           #spinner {
               animation: spin 1s linear infinite;
           }
@@ -51,9 +51,10 @@ document.addEventListener('astro:page-load', () => {
 
         return `
         <li>
-          <a href="/${collection}/${slug}/" class="block rounded-md bg-white/10 p-4 hover:bg-white/20 transition">
-            <h3 class="font-bold text-lg text-lblue">${title}</h3>
-            <p class="text-sm text-neutral-300 mt-1">${description}</p>
+          <a href="/${collection}/${slug}/" class="card card-interactive group block p-5">
+            <span class="chip chip-accent capitalize">${collection}</span>
+            <h3 class="mt-3 font-headfont text-lg font-semibold text-white transition-colors group-hover:text-accent-foreground">${title}</h3>
+            <p class="mt-1 text-sm leading-relaxed text-text-muted">${description}</p>
           </a>
         </li>
       `;
@@ -89,7 +90,7 @@ document.addEventListener('astro:page-load', () => {
       resultsList.innerHTML =
         searchResult.length > 0
           ? generateSearchList(searchResult)
-          : `<li class="text-neutral-800 dark:text-neutral-200 ">No results found…</li>`;
+          : `<li class="py-6 text-center text-text-muted">No results found…</li>`;
     }
   }
 

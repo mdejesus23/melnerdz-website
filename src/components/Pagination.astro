@@ -10,80 +10,62 @@ interface Props {
 
 const { prev, next, currentPage, totalPages, disablePrevious, disableNext } =
   Astro.props;
+
+const base = 'btn btn-secondary btn-sm group';
+const disabled = 'pointer-events-none opacity-40';
 ---
 
 <nav
-  class="mt-16 flex items-center justify-center gap-4"
+  class="mt-16 flex items-center justify-center gap-3 sm:gap-5"
   aria-label="Pagination"
 >
-  <!-- Previous button -->
   <a
     href={prev || '#'}
-    class:list={[
-      'group flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium transition-all duration-300',
-      disablePrevious
-        ? 'border-border/50 text-text-muted/50 pointer-events-none cursor-not-allowed'
-        : 'bg-bg-secondary/50 hover:border-accent/50 border-border text-text-muted hover:text-accent',
-    ]}
+    class:list={[base, disablePrevious && disabled]}
     aria-disabled={disablePrevious}
+    tabindex={disablePrevious ? -1 : undefined}
   >
     <svg
-      class:list={[
-        'h-4 w-4 transition-transform',
-        !disablePrevious && 'group-hover:-translate-x-1',
-      ]}
+      class="h-4 w-4 transition-transform group-hover:-translate-x-1"
       fill="none"
       viewBox="0 0 24 24"
       stroke="currentColor"
+      stroke-width="2.2"
+      aria-hidden="true"
     >
-      <path
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        stroke-width="2"
-        d="M15 19l-7-7 7-7"></path>
+      <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"
+      ></path>
     </svg>
     Previous
   </a>
 
-  <!-- Page indicator -->
-  <div class="flex items-center gap-2 px-4">
+  <div class="flex items-center gap-2 font-headfont text-sm">
     <span
-      class="rounded-full bg-accent px-3 py-1 text-sm font-bold text-bg-primary"
+      class="flex h-9 min-w-9 items-center justify-center rounded-full border-2 border-ink bg-brand px-3 font-semibold text-onbrand"
+      aria-current="page"
     >
       {currentPage}
     </span>
-    <span class="text-text-muted">/</span>
-    <span class="text-sm text-text-muted">
-      {totalPages}
-    </span>
+    <span class="text-text-muted">of {totalPages}</span>
   </div>
 
-  <!-- Next button -->
   <a
     href={next || '#'}
-    class:list={[
-      'group flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium transition-all duration-300',
-      disableNext
-        ? 'border-border/50 text-text-muted/50 pointer-events-none cursor-not-allowed'
-        : 'bg-bg-secondary/50 hover:border-accent/50 border-border text-text-muted hover:text-accent',
-    ]}
+    class:list={[base, disableNext && disabled]}
     aria-disabled={disableNext}
+    tabindex={disableNext ? -1 : undefined}
   >
     Next
     <svg
-      class:list={[
-        'h-4 w-4 transition-transform',
-        !disableNext && 'group-hover:translate-x-1',
-      ]}
+      class="h-4 w-4 transition-transform group-hover:translate-x-1"
       fill="none"
       viewBox="0 0 24 24"
       stroke="currentColor"
+      stroke-width="2.2"
+      aria-hidden="true"
     >
-      <path
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        stroke-width="2"
-        d="M9 5l7 7-7 7"></path>
+      <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"
+      ></path>
     </svg>
   </a>
 </nav>

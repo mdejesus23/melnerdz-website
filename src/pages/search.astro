@@ -1,6 +1,7 @@
 ---
 import MainLayout from '../layouts/MainLayout.astro';
 import { SITE, ISPARTOF } from '../data/constant';
+import SectionHeader from '../components/ui/SectionHeader.astro';
 
 const canonical = Astro.url.href;
 
@@ -24,33 +25,45 @@ const description: string =
   meta={description}
 >
   <section>
-    <h1
-      class="mx-auto flex items-center justify-center text-center font-headfont text-3xl font-bold md:text-4xl"
+    <SectionHeader
+      as="h1"
+      align="center"
+      eyebrow="Search"
+      lead="Looking for something specific? Search through blog posts, projects, and more below."
     >
-      Search the Site
-    </h1>
+      Search the <span class="gradient-text">site</span>
+    </SectionHeader>
 
-    <p class="mt-6 hidden text-center font-medium text-white md:block">
-      Looking for something specific? Search through blog posts, projects, and
-      more below.
-    </p>
-    <p class="mt-6 block text-center font-medium text-white md:hidden">
-      Search blog posts, projects, and more.
-    </p>
-
-    <div class="mx-auto mt-8 max-w-xl px-4">
-      <input
-        type="text"
-        min="2"
-        max="24"
-        name="search"
-        id="search"
-        placeholder="Type to search..."
-        class="w-full rounded-md border border-projectDesc bg-pblue px-4 py-2 text-projectDesc focus:outline-none focus:ring-2 focus:ring-lblue"
-      />
+    <div class="mx-auto max-w-2xl">
+      <label for="search" class="sr-only">Search</label>
+      <div class="relative">
+        <svg
+          class="pointer-events-none absolute left-5 top-1/2 h-5 w-5 -translate-y-1/2 text-text-muted"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+          stroke-width="2"
+          aria-hidden="true"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+        </svg>
+        <input
+          type="text"
+          min="2"
+          max="24"
+          name="search"
+          id="search"
+          placeholder="Type to search..."
+          autocomplete="off"
+          class="input rounded-full border-2 py-4 pl-14 pr-5 text-lg shadow-[4px_4px_0_0_var(--color-ink)] focus:shadow-[4px_4px_0_0_var(--color-brand)] dark:shadow-[4px_4px_0_0_var(--color-brand)]"
+        />
+      </div>
       <ul
         id="searchResults"
-        class="mt-6 max-h-[50rem] space-y-4 overflow-y-auto"
+        class="mt-10 max-h-[50rem] space-y-4 overflow-y-auto p-2"
       >
       </ul>
     </div>

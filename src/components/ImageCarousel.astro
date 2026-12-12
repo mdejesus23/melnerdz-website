@@ -11,7 +11,7 @@ const isSingleImage = images.length === 1;
 ---
 
 <div class="image-carousel relative w-full" data-carousel>
-  <div class="overflow-hidden rounded-md">
+  <div class="overflow-hidden rounded-[1.25rem] border border-border">
     <div
       class="carousel-track flex transition-transform duration-300 ease-in-out"
       data-carousel-track
@@ -38,7 +38,7 @@ const isSingleImage = images.length === 1;
       <>
         <button
           type="button"
-          class="carousel-btn carousel-prev absolute left-2 top-1/2 -translate-y-1/2 rounded-full bg-black/50 p-2 text-white transition-colors hover:bg-black/70 focus:outline-none focus:ring-2 focus:ring-white/50"
+          class="carousel-btn carousel-prev absolute left-2 top-1/2 -translate-y-1/2 rounded-full border-2 border-ink bg-onbrand p-2 text-ink shadow-[3px_3px_0_0_var(--color-brand)] transition-transform hover:scale-105 focus:outline-none"
           data-carousel-prev
           aria-label="Previous image"
         >
@@ -60,7 +60,7 @@ const isSingleImage = images.length === 1;
 
         <button
           type="button"
-          class="carousel-btn carousel-next absolute right-2 top-1/2 -translate-y-1/2 rounded-full bg-black/50 p-2 text-white transition-colors hover:bg-black/70 focus:outline-none focus:ring-2 focus:ring-white/50"
+          class="carousel-btn carousel-next absolute right-2 top-1/2 -translate-y-1/2 rounded-full border-2 border-ink bg-onbrand p-2 text-ink shadow-[3px_3px_0_0_var(--color-brand)] transition-transform hover:scale-105 focus:outline-none"
           data-carousel-next
           aria-label="Next image"
         >
@@ -88,8 +88,8 @@ const isSingleImage = images.length === 1;
             <button
               type="button"
               class:list={[
-                'h-2 w-2 rounded-full transition-colors focus:outline-none focus:ring-2 focus:ring-white/50',
-                index === 0 ? 'bg-white' : 'bg-white/50',
+                'h-2 w-2 rounded-full transition-colors focus:outline-none focus:ring-2 focus:ring-onbrand/50',
+                index === 0 ? 'bg-onbrand' : 'bg-onbrand/50',
               ]}
               data-carousel-dot={index}
               aria-label={`Go to image ${index + 1}`}
@@ -122,11 +122,11 @@ const isSingleImage = images.length === 1;
 
         dots.forEach((dot, index) => {
           if (index === currentIndex) {
-            dot.classList.remove('bg-white/50');
-            dot.classList.add('bg-white');
+            dot.classList.remove('bg-onbrand/50');
+            dot.classList.add('bg-onbrand');
           } else {
-            dot.classList.remove('bg-white');
-            dot.classList.add('bg-white/50');
+            dot.classList.remove('bg-onbrand');
+            dot.classList.add('bg-onbrand/50');
           }
         });
       }
