@@ -23,4 +23,4 @@ export const socials: Social[] = [
   },
 ];
 
-export const CV_URL = '/mdj-resume-updated-certified.pdf';
+export const CV_URL = '/melnard-de-jesus-resume.pdf';
