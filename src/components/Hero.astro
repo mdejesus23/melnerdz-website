@@ -2,28 +2,31 @@
 import { Image } from 'astro:assets';
 import profilePicture from '../images/mdj.png';
 import { socials, CV_URL } from '@/data/socials';
-import Bricks from '../images/logo-icons/bricks-svgrepo-com.svg';
-import LegoTwo from '../images/logo-icons/lego-2-svgrepo-com.svg';
-import LegoBlock from '../images/logo-icons/lego-block-svgrepo-com.svg';
-import LegoKid from '../images/logo-icons/lego-kid-and-baby-svgrepo-com.svg';
-import LegoPiece from '../images/logo-icons/lego-piece-svgrepo-com.svg';
-import LegoFace from '../images/logo-icons/lego-svgrepo-com.svg';
+import ReactIcon from './ui/icons/tech/React.astro';
+import AstroIcon from './ui/icons/tech/Astro.astro';
+import NextIcon from './ui/icons/tech/Next.astro';
+import TypescriptIcon from './ui/icons/tech/Typescript.astro';
+import NodeIcon from './ui/icons/tech/Node.astro';
+import DockerIcon from './ui/icons/tech/Docker.astro';
 
 /**
- * Decorative icons that drift around the hero.
- * - pos:   Tailwind positioning/sizing/visibility classes
+ * Tech-logo tiles that drift around the hero, in their real brand colours.
+ * They sit in the page gutters, so they only appear on screens 1360px and up.
+ * - pos:      Tailwind positioning/sizing classes
+ * - mono:     logo is all white; inverted to dark in light mode
+ * - inkWhite: logo has white parts next to colour; those turn navy in light mode
  * - rot:   resting rotation (deg) the drift animation wobbles around
  * - dur:   drift cycle length (s); varied so icons never sync up
  * - delay: entrance stagger (ms)
  * - depth: pointer-parallax strength (negative = moves opposite)
  */
 const floatingIcons = [
-  { Icon: Bricks, pos: 'left-[2%] top-[14%] h-8 w-8 md:h-10 md:w-10', rot: -12, dur: 9, delay: 500, depth: 14 },
-  { Icon: LegoPiece, pos: 'right-[3%] top-[12%] h-10 w-10 md:h-14 md:w-14', rot: 10, dur: 11, delay: 650, depth: -18 },
-  { Icon: LegoBlock, pos: 'left-[46%] top-[16%] hidden h-8 w-8 lg:block', rot: 18, dur: 8, delay: 800, depth: 10 },
-  { Icon: LegoTwo, pos: 'bottom-[8%] left-[4%] hidden h-12 w-12 sm:block', rot: 8, dur: 12, delay: 950, depth: -12 },
-  { Icon: LegoKid, pos: 'bottom-[6%] left-[44%] hidden h-11 w-11 md:block', rot: -6, dur: 10, delay: 1100, depth: 16 },
-  { Icon: LegoFace, pos: 'bottom-[10%] right-[2%] h-8 w-8 md:h-9 md:w-9', rot: -14, dur: 7.5, delay: 1250, depth: -10 },
+  { Icon: ReactIcon, pos: 'left-[2%] top-[16%] h-14 w-14', rot: -10, dur: 9, delay: 500, depth: 14 },
+  { Icon: AstroIcon, inkWhite: true, pos: 'right-[2.5%] top-[14%] h-16 w-16', rot: 8, dur: 11, delay: 650, depth: -18 },
+  { Icon: NextIcon, mono: true, pos: 'left-[47%] top-[12%] h-12 w-12', rot: 12, dur: 8, delay: 800, depth: 10 },
+  { Icon: TypescriptIcon, pos: 'bottom-[12%] left-[3%] h-14 w-14', rot: 6, dur: 12, delay: 950, depth: -12 },
+  { Icon: NodeIcon, pos: 'bottom-[5%] left-[45%] h-12 w-12', rot: -8, dur: 10, delay: 1100, depth: 16 },
+  { Icon: DockerIcon, pos: 'bottom-[14%] right-[2%] h-12 w-12', rot: -12, dur: 7.5, delay: 1250, depth: -10 },
 ];
 
 const quickStack = ['TypeScript', 'React', 'Node.js', 'Astro'];
@@ -40,13 +43,19 @@ const quickStack = ['TypeScript', 'React', 'Node.js', 'Astro'];
   <!-- Floating decorative icons -->
   <div class="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
     {
-      floatingIcons.map(({ Icon, pos, rot, dur, delay, depth }) => (
+      floatingIcons.map(({ Icon, mono, inkWhite, pos, rot, dur, delay, depth }) => (
         <span
-          class:list={['hero-icon absolute text-accent', pos]}
+          class:list={[
+            // Only where the page gutter is wide enough to keep tiles off the text
+            'hero-icon absolute hidden min-[1360px]:block',
+            mono && 'hero-icon-mono',
+            inkWhite && 'hero-icon-ink',
+            pos,
+          ]}
           style={`--rot:${rot}deg;--dur:${dur}s;--delay:${delay}ms;--depth:${depth};`}
         >
-          <span class="hero-icon-drift block h-full w-full">
-            <Icon class="h-full w-full" />
+          <span class="hero-icon-drift glass flex h-full w-full items-center justify-center rounded-2xl p-[22%] shadow-[0_10px_30px_-12px_rgba(15,23,42,0.35)]">
+            <Icon />
           </span>
         </span>
       ))
@@ -268,9 +277,20 @@ const quickStack = ['TypeScript', 'React', 'Node.js', 'Astro'];
     box-shadow: 12px 12px 0 0 var(--color-brand);
   }
 
-  /* Recolor the third-party SVGs (hardcoded black/purple fills) to the accent */
-  .hero-icon :global(path) {
-    fill: currentColor;
+  /* Tech logos have no intrinsic size: fill the tile */
+  .hero-icon :global(svg) {
+    width: 100%;
+    height: 100%;
+  }
+
+  /* Next.js is drawn in white: flip it so it shows on light tiles */
+  :global(html:not(.dark)) .hero-icon-mono :global(svg) {
+    filter: invert(1);
+  }
+
+  /* Astro's "A" is white: draw it in navy on light tiles, keeping the orange */
+  :global(html:not(.dark)) .hero-icon-ink :global(path[fill='#fff']) {
+    fill: #0f172a;
   }
 
   .hero-icon {
@@ -291,7 +311,7 @@ const quickStack = ['TypeScript', 'React', 'Node.js', 'Astro'];
 
   @keyframes hero-icon-pop {
     to {
-      opacity: 0.22;
+      opacity: 0.9;
       scale: 1;
     }
   }
@@ -309,22 +329,10 @@ const quickStack = ['TypeScript', 'React', 'Node.js', 'Astro'];
     }
   }
 
-  :global(.dark) .hero-icon {
-    animation-name: hero-icon-pop-dark;
-  }
-
-  @keyframes hero-icon-pop-dark {
-    to {
-      opacity: 0.3;
-      scale: 1;
-    }
-  }
-
   @media (prefers-reduced-motion: reduce) {
-    .hero-icon,
-    :global(.dark) .hero-icon {
+    .hero-icon {
       animation: none;
-      opacity: 0.22;
+      opacity: 0.9;
       scale: 1;
       translate: none;
     }
